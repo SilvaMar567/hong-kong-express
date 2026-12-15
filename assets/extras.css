@@ -1,0 +1,176 @@
+/* Hong Kong Express extras: picks strip, order picker, menu filters, bubble tea colours, map, curtain. Tokens from site.css. */
+
+:root {
+  --pearl: #2A1A10;
+  --straw: #1B1713;
+  --glass: rgba(243, 234, 219, .5);
+  --lid: rgba(243, 234, 219, .18);
+  --tea-0: #A8714A;
+  --tea-1: #C9A07A;
+  --tea-2: #B98552;
+  --tea-3: #D7CFA0;
+  --tea-4: #F2A93B;
+  --tea-5: #EE8A9A;
+  --tea-6: #B79BD4;
+  --tea-7: #F1DCD6;
+  --tea-8: #9DBE6E;
+  --tea-9: #EEE6D6;
+  --tea-10: #B8DB8F;
+}
+@property --tea { syntax: '<color>'; inherits: true; initial-value: #A8714A; }
+
+/* ---------- house picks strip ---------- */
+.picks { position: relative; padding: var(--s-6) 0; border-block: 1px solid var(--line); overflow: hidden; }
+.picks__label { width: min(100% - 2 * var(--s-5), var(--wrap)); margin: 0 auto var(--s-4); font-size: 13px; color: var(--muted); }
+.picks__view { overflow-x: auto; scrollbar-width: none; }
+.picks.is-scrub .picks__view { overflow: visible; }
+.picks__track { display: flex; gap: var(--s-7); width: max-content; padding-inline: max(var(--s-5), (100vw - var(--wrap)) / 2); will-change: transform; }
+.picks__track a { display: flex; align-items: baseline; gap: var(--s-3); text-decoration: none; color: var(--ink); white-space: nowrap; }
+.picks__no { font: 500 14px var(--f-mono); color: var(--accent); }
+.picks__name { font: 700 clamp(28px, 4vw, 56px)/1 var(--f-display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); transition: color .35s var(--ease), -webkit-text-stroke-color .35s; }
+.picks__track a:hover .picks__name, .picks__track a:focus-visible .picks__name { color: var(--ink); -webkit-text-stroke-color: transparent; }
+.picks__track a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+html:not([data-lang="en"]) .picks__name { -webkit-text-stroke: 0; color: var(--muted); }
+html:not([data-lang="en"]) .picks__track a:hover .picks__name { color: var(--ink); }
+
+/* ---------- order picker ---------- */
+.picker { padding: var(--s-10) 0 var(--s-9); }
+.picker__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7) var(--s-8); align-items: start; }
+.picker__intro { display: grid; gap: var(--s-4); }
+.picker__lede { color: var(--muted); font-size: 17px; }
+.picker__qs { display: grid; gap: var(--s-5); }
+.pick-q { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-3); }
+.pick-q legend { padding: 0; font: 500 15px var(--f-body); color: var(--ink); margin-bottom: var(--s-3); }
+.pick-q__opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pill { min-height: 44px; padding: 0 var(--s-5); border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-size: 15px; cursor: pointer; transition: background-color .25s var(--ease), color .2s, border-color .2s, transform .15s var(--ease); }
+.pill:hover { border-color: var(--ink); }
+.pill:active { transform: scale(.97); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pill:focus-visible, .filter:focus-visible, .flavour:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.picker__out { grid-column: 1 / -1; display: grid; gap: var(--s-5); min-height: 120px; }
+.picker__wait { color: var(--muted); font-size: 15px; padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+.slips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.slip { position: relative; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); background: linear-gradient(180deg, var(--paper), var(--paper-2)); color: var(--paper-ink); border-radius: 4px; box-shadow: 0 30px 50px -30px var(--shadow-deep); transform: rotate(var(--r, 0deg)); }
+.slip--0 { --r: -1.6deg; } .slip--1 { --r: 1.2deg; margin-top: var(--s-5); } .slip--2 { --r: -.8deg; margin-top: var(--s-2); }
+.slip__no { font: 500 13px var(--f-mono); color: var(--red); }
+.slip__name b { display: block; font: 700 clamp(22px, 2.2vw, 30px)/1.1 var(--f-display); letter-spacing: -.01em; }
+html:not([data-lang="en"]) .slip__name b { font-family: var(--f-zh-display); letter-spacing: 0; }
+.slip__name small { display: block; margin-top: var(--s-1); font-size: 13px; color: var(--paper-muted); }
+.slip__meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.slip__price { margin-left: auto; font: 500 18px var(--f-mono); }
+.slip__pick { font-size: 12px; color: var(--pick); }
+.slip__find { justify-self: start; color: var(--paper-ink); font-size: 14px; }
+.slip__find:hover { color: var(--red); }
+.picker__set { font-size: 15px; color: var(--muted); }
+.picker__more { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.picker__more[hidden], .picker__set[hidden], .picker__wait[hidden] { display: none; }
+
+/* ---------- menu filters (the legend, now pressable) ---------- */
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.filters__lab { color: var(--muted); }
+.filter { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 32px; padding: 0 var(--s-3); border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 13px; cursor: pointer; transition: background-color .25s var(--ease), border-color .2s, color .2s; }
+.filter:hover { border-color: var(--line-strong); }
+.filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--accent-ink); }
+.filters .tag--halal { color: var(--halal-on-dark); }
+.filter[aria-pressed="true"] .tag--halal { color: var(--halal); }
+.filters__count { font: 500 12px var(--f-mono); color: var(--accent); }
+.dish { transition: opacity .35s var(--ease); }
+.dish.is-dim { opacity: .18; }
+.panel.is-quiet .panel__inner { opacity: .45; transition: opacity .35s var(--ease); }
+
+/* ---------- bubble tea colours ---------- */
+.tea { --tea: var(--tea-0); position: relative; padding: var(--s-10) 0; background: radial-gradient(70% 80% at 28% 50%, color-mix(in srgb, var(--tea) 34%, transparent), transparent 70%), var(--bg); transition: --tea .8s var(--ease); overflow: hidden; }
+.tea__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: center; }
+.tea__cup { display: grid; place-items: center; }
+.tea__cup svg { width: min(100%, 340px); height: auto; filter: drop-shadow(0 40px 40px var(--shadow-deep)); overflow: visible; }
+.tea__cup .liquid, .tea__cup .liquid-top { fill: var(--tea); }
+.tea__cup .liquid-top { filter: brightness(1.12); }
+.tea__cup .cup { fill: none; stroke: var(--glass); stroke-width: 2; }
+.tea__cup .lid { fill: var(--lid); stroke: var(--glass); stroke-width: 1.5; }
+.tea__cup .rim { fill: var(--glass); }
+.tea__cup .straw { fill: var(--straw); stroke: var(--glass); stroke-width: 1; }
+.tea__cup .pearl { fill: var(--pearl); }
+.tea.is-pour .pearl { animation: drop .7s var(--ease) both; animation-delay: var(--d); }
+.tea.is-pour .liquid-top { animation: slosh .9s var(--ease); }
+@keyframes drop { from { transform: translateY(-140px); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
+@keyframes slosh { 0% { transform: translateY(14px) skewY(-3deg); } 50% { transform: translateY(-4px) skewY(2deg); } 100% { transform: none; } }
+.tea__copy { display: grid; gap: var(--s-5); }
+.tea__title { font: 700 clamp(40px, 6vw, 92px)/.95 var(--f-display); letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.tea__now { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+.tea__names { display: grid; }
+.tea__name { grid-area: 1 / 1; font: 500 clamp(22px, 2.4vw, 32px)/1.15 var(--f-display); color: var(--tea); filter: brightness(1.15); }
+.tea__name:not(.is-on) { display: none; }
+html.js .tea__name { display: block; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+html.js .tea__name:not(.is-on) { opacity: 0; transform: translateY(8px); }
+.tea__price { margin-left: auto; font: 500 18px var(--f-mono); color: var(--ink); }
+.flavours { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.flavour { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-4) 0 var(--s-3); border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s, background-color .25s var(--ease); }
+.flavour__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.flavour:hover { color: var(--ink); border-color: var(--line-strong); }
+.flavour[aria-pressed="true"] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.tea__also { color: var(--muted); font-size: 15px; max-width: 52ch; }
+
+/* ---------- neighbourhood map ---------- */
+.near { padding: var(--s-9) 0; border-top: 1px solid var(--line); }
+.near__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; }
+.near__copy { display: grid; gap: var(--s-5); justify-items: start; }
+.near__lede { color: var(--muted); max-width: 40ch; }
+.near__list { width: 100%; }
+.near__list li { display: grid; grid-template-columns: 2.2em auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-2) var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); transition: color .2s; }
+.near__list li.is-hot, .near__list li:hover { color: var(--accent); }
+.near__m { font: 700 28px/1 var(--f-display); }
+.near__unit { font-size: 12px; color: var(--muted); }
+.near__place { font-size: 15px; }
+.near__d { font: 500 12px var(--f-mono); color: var(--muted); }
+.near__map { margin: 0; }
+.near__map svg { width: 100%; height: auto; overflow: visible; }
+.near__ring { fill: none; stroke: var(--line); stroke-dasharray: 2 6; }
+.near__ringlab { font: 500 12px var(--f-mono); fill: var(--muted); }
+.near__street { stroke: var(--line-strong); stroke-width: 14; stroke-linecap: round; opacity: .35; }
+.near__streetlab { font: 500 13px var(--f-body); fill: var(--muted); }
+.near__route { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: .7; }
+.near__dot { fill: var(--ink); transition: fill .2s, r .2s; }
+.near__min { font: 700 22px var(--f-display); fill: var(--ink); transition: fill .2s; }
+.near__name { font: 400 15px var(--f-body); fill: var(--muted); }
+.near__pt.is-hot .near__dot, .near__pt.is-hot .near__min { fill: var(--accent); }
+.near__home { fill: var(--accent); }
+.near__home-halo { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .5; }
+.near__homelab { font: 700 18px var(--f-zh-display); fill: var(--accent); }
+html.js .near .near__route { stroke-dashoffset: 400; transition: stroke-dashoffset 1.4s var(--ease); }
+html.js .near.is-drawn .near__route { stroke-dashoffset: 0; }
+
+/* ---------- curtain between sections ---------- */
+.curtain { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: var(--accent); color: var(--accent-ink); pointer-events: none; }
+.curtain span { font: 900 clamp(48px, 9vw, 140px)/1 var(--f-zh-display); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .slips { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .slip--1, .slip--2 { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .picks { padding: var(--s-5) 0; }
+  .picker { padding: var(--s-8) 0; }
+  .picker__grid, .tea__grid, .near__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .pill { padding: 0 var(--s-4); font-size: 14px; }
+  .tea { padding: var(--s-8) 0; background: radial-gradient(90% 50% at 50% 22%, color-mix(in srgb, var(--tea) 34%, transparent), transparent 70%), var(--bg); }
+  .tea__cup svg { width: 200px; }
+  .near__name { display: none; }
+  .near__min { font-size: 30px; }
+  .near__map { order: -1; }
+  .filters__lab { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tea { transition: none; }
+  .tea.is-pour .pearl, .tea.is-pour .liquid-top { animation: none; }
+  .tea__name { transition: none; transform: none; }
+  html.js .near .near__route { stroke-dashoffset: 0; transition: none; }
+  .slip { transform: none; }
+}
+
+/* .btn was written for links; a <button> brings the UA grey */
+button.btn--line { background: transparent; }
+@media (max-width: 760px) {
+  .near__ringlab { display: none; }
+  .drum.is-drum .filters .legend__pick { display: none; }
+}

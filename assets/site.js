@@ -68,6 +68,11 @@
   };
   const scrollToY = (y, dur = 1.1) => (lenis ? lenis.scrollTo(y, { duration: dur }) : window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }));
   const scrollToEl = (el, offset = 0) => scrollToY(el.getBoundingClientRect().top + window.scrollY + offset);
+  // shared with extras.js
+  window.hkx = Object.assign(window.hkx || {}, {
+    jumpTo: (y) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); },
+    scrollToEl,
+  });
 
   /* anchor links */
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -233,7 +238,10 @@
       e.preventDefault();
       goTo(+tab.dataset.to + (+a.dataset.offset || 0));
     }));
-    $$('[data-dish]').forEach((a) => a.addEventListener('click', (e) => {
+    // delegated, so links added later (the order picker) work too
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-dish]');
+      if (!a) return;
       const row = $(`.dish[data-no="${a.dataset.dish}"]`);
       const panel = row?.closest('.panel');
       if (!panel) return;
@@ -242,7 +250,8 @@
       row.classList.remove('is-flash');
       setTimeout(() => row.classList.add('is-flash'), 900);
       setTimeout(() => row.classList.remove('is-flash'), 3400);
-    }));
+    });
+    window.hkx = Object.assign(window.hkx || {}, { goTo, panelCount: N });
     stage.addEventListener('keydown', (e) => {
       if (!on) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(active + 1); }

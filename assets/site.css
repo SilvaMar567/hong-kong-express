@@ -26,8 +26,8 @@
   --chili: #C8321F;
   --scrim: rgba(13, 12, 11, .72);
   --line-strong: rgba(243, 234, 219, .35);
-  --shadow: var(--shadow);
-  --shadow-deep: var(--shadow-deep);
+  --shadow: rgba(0, 0, 0, .35);
+  --shadow-deep: rgba(0, 0, 0, .6);
   --black: #0A0908;
   --open: #6CC28A;
   --stage: #1D1A17;
