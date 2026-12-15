@@ -8,6 +8,7 @@
 /* waive 48: one inline html/body colour in <head> stops the white flash before this file loads */
 
 :root {
+  --flash: rgba(232, 116, 42, .22);
   --bg: #0D0C0B;
   --bg-2: #171513;
   --ink: #F3EADB;
@@ -341,3 +342,33 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
   .dock.is-hidden-drum { transform: translateY(150%); }
 }
 .drum.is-drum .panel__inner.is-scroll { overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+
+/* ---------- gallery ---------- */
+.gallery { padding: var(--s-10) 0 var(--s-9); overflow-x: clip; }
+.gallery__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: var(--s-6); margin-bottom: var(--s-8); }
+.gallery__note { color: var(--muted); font-size: 16px; max-width: 34ch; }
+.gallery__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+.shot:nth-child(4n+2) { margin-top: var(--s-9); }
+.shot:nth-child(4n+4) { margin-top: var(--s-7); }
+.shot a { display: grid; gap: var(--s-3); text-decoration: none; color: var(--ink); transform: rotate(var(--r, 0deg)); transition: transform .5s var(--ease); }
+.shot--0 { --r: -2.5deg; } .shot--1 { --r: 1.8deg; } .shot--2 { --r: -1deg; } .shot--3 { --r: 2.6deg; }
+.shot__img { display: block; padding: var(--s-2); background: var(--paper); border-radius: 4px; box-shadow: 0 24px 40px -24px var(--shadow-deep); transition: box-shadow .5s var(--ease); }
+.shot__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.shot__cap { display: flex; align-items: baseline; gap: var(--s-2); font-size: 14px; line-height: 1.35; }
+.shot__no { font: 500 12px var(--f-mono); color: var(--accent); }
+.shot__name { color: var(--muted); transition: color .3s; }
+.shot a:hover { transform: rotate(0deg) translateY(-6px); }
+.shot a:hover .shot__img { box-shadow: 0 36px 50px -24px var(--shadow-deep); }
+.shot a:hover .shot__name { color: var(--ink); }
+.shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; transform: rotate(0deg); transition: none; }
+.dish.is-flash { animation: flash 2.4s var(--ease); }
+@keyframes flash { 0%, 100% { background-color: transparent; } 15%, 60% { background-color: var(--flash); } }
+@media (max-width: 1080px) { .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .shot:nth-child(n) { margin-top: 0; } .shot:nth-child(3n+2) { margin-top: var(--s-7); } }
+@media (max-width: 760px) {
+  .gallery { padding: var(--s-8) 0; }
+  .gallery__head { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-bottom: var(--s-6); }
+  .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+  .shot:nth-child(n) { margin-top: 0; } .shot:nth-child(2n) { margin-top: var(--s-6); }
+  .shot__cap { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .shot a, .shot a:hover { transform: none; transition: none; } .dish.is-flash { animation: none; background-color: var(--flash); } }

@@ -64,13 +64,14 @@
     }
     initDrum();
     initInk();
+    initGallery();
   };
   const scrollToY = (y, dur = 1.1) => (lenis ? lenis.scrollTo(y, { duration: dur }) : window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }));
   const scrollToEl = (el, offset = 0) => scrollToY(el.getBoundingClientRect().top + window.scrollY + offset);
 
   /* anchor links */
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    if (a.dataset.jump) return; // handled by the drum
+    if (a.dataset.jump || a.dataset.dish) return; // handled by the drum
     const id = a.getAttribute('href').slice(1);
     const el = id ? document.getElementById(id) : null;
     if (!el) return;
@@ -110,6 +111,17 @@
       if (e.key === 'ArrowLeft') reel.scrollBy({ left: -320, behavior: 'smooth' });
     });
     reel.setAttribute('data-lenis-prevent-horizontal', '');
+  }
+
+  /* ---------- gallery: columns drift at different speeds ---------- */
+  function initGallery() {
+    if (reduced || !window.gsap || !window.ScrollTrigger) return;
+    gsap.matchMedia().add('(min-width: 761px)', () => {
+      $$('.shot').forEach((s, k) => {
+        const speed = [0.6, -0.4, 1, -0.2][k % 4];
+        gsap.fromTo(s, { y: 70 * speed }, { y: -70 * speed, ease: 'none', scrollTrigger: { trigger: '.gallery__grid', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+      });
+    });
   }
 
   /* ---------- the Menu Drum ---------- */
@@ -220,6 +232,16 @@
       if (!tab) return;
       e.preventDefault();
       goTo(+tab.dataset.to + (+a.dataset.offset || 0));
+    }));
+    $$('[data-dish]').forEach((a) => a.addEventListener('click', (e) => {
+      const row = $(`.dish[data-no="${a.dataset.dish}"]`);
+      const panel = row?.closest('.panel');
+      if (!panel) return;
+      e.preventDefault();
+      goTo(+panel.dataset.i);
+      row.classList.remove('is-flash');
+      setTimeout(() => row.classList.add('is-flash'), 900);
+      setTimeout(() => row.classList.remove('is-flash'), 3400);
     }));
     stage.addEventListener('keydown', (e) => {
       if (!on) return;
