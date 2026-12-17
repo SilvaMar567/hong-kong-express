@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hong Kong Express 港味小廚 | Hong Kong food on Rideau Street, Ottawa</title>
-<meta name="description" content="Hong Kong-style kitchen at 242 Rideau St, Ottawa. Halal beef, chicken and lamb, wok-fried noodles, $14.49 combos and bubble tea. Open daily 11 to 9. Order online for pickup or delivery.">
+<meta name="description" content="Hong Kong-style kitchen at 242 Rideau St, Ottawa. Halal beef, chicken and lamb, wok-fried noodles, $14.49 combos and bubble tea. Open daily 11 to 9. Order online for pickup.">
 <meta name="theme-color" content="#0D0C0B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="./?lang=en"><link rel="alternate" hreflang="zh-Hant" href="./?lang=hk"><link rel="alternate" hreflang="zh-Hans" href="./?lang=cn">
@@ -22,13 +22,14 @@
 <link rel="stylesheet" href="assets/extras.css?v=2">
 <link rel="stylesheet" href="assets/extras2.css?v=1">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('lang');var s=q||localStorage.getItem('hkx-lang');if(s==='hk'||s==='cn'||s==='en'){d.dataset.lang=s;d.lang=s==='en'?'en':s==='hk'?'zh-Hant':'zh-Hans';}}catch(e){}setTimeout(function(){d.classList.add('is-ready')},2600);})();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Hong Kong Express 港味小廚","address":{"@type":"PostalAddress","streetAddress":"242 Rideau St, Unit 101","addressLocality":"Ottawa","addressRegion":"ON","postalCode":"K1N 0B7","addressCountry":"CA"},"telephone":"+1-613-241-3222","servesCuisine":["Hong Kong","Cantonese","Chinese","Halal"],"priceRange":"$$","geo":{"@type":"GeoCoordinates","latitude":45.4279657,"longitude":-75.6872235},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"530"},"potentialAction":{"@type":"OrderAction","target":"https://order.online/store/-298751/"},"hasMenu":"#menu","acceptsReservations":false}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Hong Kong Express 港味小廚","address":{"@type":"PostalAddress","streetAddress":"242 Rideau St, Unit 101","addressLocality":"Ottawa","addressRegion":"ON","postalCode":"K1N 0B7","addressCountry":"CA"},"telephone":"+1-613-241-3222","servesCuisine":["Hong Kong","Cantonese","Chinese","Halal"],"priceRange":"$$","geo":{"@type":"GeoCoordinates","latitude":45.4279657,"longitude":-75.6872235},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"530"},"potentialAction":{"@type":"OrderAction","target":"https://silvamar567.github.io/hong-kong-express/order/","deliveryMethod":"http://purl.org/goodrelations/v1#DeliveryModePickUp"},"hasMenu":"#menu","acceptsReservations":false}</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/site.js?v=4" defer></script>
 <script src="assets/extras.js?v=2" defer></script>
 <script src="assets/extras2.js?v=1" defer></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest("[data-order-picks]");if(!a)return;var ids=[].map.call(document.querySelectorAll(".slips [data-dish]"),function(x){return x.dataset.dish});try{localStorage.setItem("hkx-cart-add",JSON.stringify(ids))}catch(err){}});</script>
 </head>
 <body>
 <a class="skip" href="#menu"><span data-l="en">Skip to the menu</span><span data-l="hk" lang="zh-Hant">跳到菜單</span><span data-l="cn" lang="zh-Hans">跳到菜单</span></a>
@@ -45,7 +46,7 @@
     <button type="button" data-set-lang="hk" aria-pressed="false" lang="zh-Hant" title="繁體中文">繁</button>
     <button type="button" data-set-lang="cn" aria-pressed="false" lang="zh-Hans" title="简体中文">简</button>
   </div>
-  <a class="btn btn--fill nav__order" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
+  <a class="btn btn--fill nav__order" href="order/"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
 </header>
 
 <main id="top">
@@ -56,7 +57,7 @@
       <h1 id="hero-title" class="display"><span class="line"><span><span data-l="en">Wok hei</span><span data-l="hk" lang="zh-Hant">鑊氣，</span><span data-l="cn" lang="zh-Hans">镬气，</span></span></span> <span class="line"><span><span data-l="en">on Rideau.</span><span data-l="hk" lang="zh-Hant">就在 Rideau 街。</span><span data-l="cn" lang="zh-Hans">就在 Rideau 街。</span></span></span></h1>
       <p class="lede"><span data-l="en">Hong Kong-style kitchen with halal beef, chicken and lamb, $14.49 combos and bubble tea.</span><span data-l="hk" lang="zh-Hant">港式小炒，清真牛、雞、羊肉，$14.49 套餐，還有珍珠奶茶。</span><span data-l="cn" lang="zh-Hans">港式小炒，清真牛、鸡、羊肉，$14.49 套餐，还有珍珠奶茶。</span></p>
       <div class="hero__cta">
-        <a class="btn btn--fill" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order for pickup or delivery</span><span data-l="hk" lang="zh-Hant">自取或外送點餐</span><span data-l="cn" lang="zh-Hans">自取或外送点餐</span></a>
+        <a class="btn btn--fill" href="order/"><span data-l="en">Order for pickup</span><span data-l="hk" lang="zh-Hant">網上點餐，到店自取</span><span data-l="cn" lang="zh-Hans">网上点餐，到店自取</span></a>
         <a class="btn btn--line" href="#menu"><span data-l="en">Turn the menu</span><span data-l="hk" lang="zh-Hant">翻開菜單</span><span data-l="cn" lang="zh-Hans">翻开菜单</span></a>
       </div>
       <ul class="hero__facts">
@@ -99,7 +100,7 @@
         <p class="picker__set" hidden></p>
         <div class="picker__more" hidden>
           <button type="button" class="btn btn--line picker__again"><span data-l="en">Show me others</span><span data-l="hk" lang="zh-Hant">換一批</span><span data-l="cn" lang="zh-Hans">换一批</span></button>
-          <a class="btn btn--fill" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order these online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
+          <a class="btn btn--fill" href="order/" data-order-picks><span data-l="en">Order these online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
         </div>
       </div>
     </div>
@@ -738,11 +739,11 @@
         <p class="visit__addr">Unit 101, 242 Rideau St<br>Ottawa, ON</p>
         <p class="visit__shop"><span data-l="en">There is a small Asian market inside: snacks, drinks and sweets to browse while the wok is going.</span><span data-l="hk" lang="zh-Hant">店內設有亞洲小超市，等餐時可以逛逛零食、飲品和甜點。</span><span data-l="cn" lang="zh-Hans">店内设有亚洲小超市，等餐时可以逛逛零食、饮品和甜点。</span></p>
         <div class="visit__cta">
-          <a class="btn btn--fill" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
+          <a class="btn btn--fill" href="order/"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
           <a class="btn btn--line" href="tel:+16132413222">613-241-3222</a>
           <a class="link" href="https://www.google.com/maps/place/Hong+Kong+Express/@45.4279657,-75.6872235,17z/data=!3m1!4b1!4m6!3m5!1s0x4cce0503869fcbb3:0xeb4cc9b1d0c3010!8m2!3d45.4279657!4d-75.6872235!16s%2Fg%2F11dzt2ybc8" target="_blank" rel="noopener"><span data-l="en">Directions</span><span data-l="hk" lang="zh-Hant">路線</span><span data-l="cn" lang="zh-Hans">路线</span></a>
         </div>
-        <p class="visit__alt"><span data-l="en">Delivery also on</span><span data-l="hk" lang="zh-Hant">外送也可用</span><span data-l="cn" lang="zh-Hans">外送也可用</span> <a class="link" href="https://www.ubereats.com/ca/search?q=Hong%20Kong%20Express%20242%20Rideau" target="_blank" rel="noopener">Uber Eats</a><span data-l="en">.</span><span data-l="hk" lang="zh-Hant">。</span><span data-l="cn" lang="zh-Hans">。</span> <span data-l="en">Second phone line:</span><span data-l="hk" lang="zh-Hant">另一電話：</span><span data-l="cn" lang="zh-Hans">另一电话：</span> <a class="link" href="tel:+16132414141">613-241-4141</a></p>
+        <p class="visit__alt"><span data-l="en">Second phone line:</span><span data-l="hk" lang="zh-Hant">另一電話：</span><span data-l="cn" lang="zh-Hans">另一电话：</span> <a class="link" href="tel:+16132414141">613-241-4141</a></p>
       </div>
       <div class="hours">
         <h3><span data-l="en">Hours</span><span data-l="hk" lang="zh-Hant">營業時間</span><span data-l="cn" lang="zh-Hans">营业时间</span></h3>
@@ -757,12 +758,12 @@
   <div class="wrap foot__grid">
     <img src="assets/logo.webp" alt="" width="68" height="152" loading="lazy">
     <p>Hong Kong Express <span lang="zh-Hant">港味小廚</span><br>242 Rideau St, Ottawa</p>
-    <p><a class="link" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a><br><a class="link" href="tel:+16132413222">613-241-3222</a></p>
+    <p><a class="link" href="order/"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a><br><a class="link" href="tel:+16132413222">613-241-3222</a></p>
   </div>
 </footer>
 
 <div class="dock" aria-label="Quick actions">
-  <a class="btn btn--fill" href="https://order.online/store/-298751/" target="_blank" rel="noopener"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
+  <a class="btn btn--fill" href="order/"><span data-l="en">Order online</span><span data-l="hk" lang="zh-Hant">網上點餐</span><span data-l="cn" lang="zh-Hans">网上点餐</span></a>
   <a class="btn btn--line" href="tel:+16132413222"><span data-l="en">Call</span><span data-l="hk" lang="zh-Hant">致電</span><span data-l="cn" lang="zh-Hans">致电</span></a>
 </div>
 </body>
